@@ -151,7 +151,7 @@ modification is their purpose.
 | `README.md` | Authored | narrative: the designer; technical accuracy: Claude Code | Claude Code | staleness hook; stage ships |
 | `CHANGELOG.md` | Ledger | Claude Code (git-cliff) | Claude Code | stage release |
 | `DECISIONS.md` | Ledger | all actors propose via `DECISION:` entries; the spec names what is written | Claude Code | batch pass |
-| `CLAUDE.md` | Authored | Claude Code (session-start, ownership, file-class, scratchpad, and tools sections: the designer) | Claude Code | arch/workflow change |
+| `CLAUDE.md` | Authored | Claude Code (session-start, ownership, file-class, scratchpad, naming, and tools sections: the designer) | Claude Code | arch/workflow change |
 | `project_development_plan.md` | Authored | Claude Code | Claude Code | milestone / tool / arch / close |
 | `cliff.toml`, `.github/workflows/*`, `.claude/settings.json` | Authored | Claude Code | Claude Code | tooling change |
 | `docs/SUMMARY.md` | Ledger | the designer | Claude Code | batch pass |
@@ -212,9 +212,18 @@ this file; keep trans-project principles in memory.
 
 Each actor appends dated typed bullets to its own file in `docs/session/` as work
 happens: `SHIPPED` / `DECISION` / `LEARNED` / `EXTERNAL` / `FLAG` / `DEFERRED` /
-`IDEA` / `MEMORY`. Files are named `<actor>_scratchpad_<pass>.md`. No actor edits
-another's file. Capture if it would change a decision or be lost otherwise. Full
-process: `docs/SOP.md` sections 3 and 4.
+`IDEA` / `MEMORY` / `EVIDENCE`. Files are named `<actor>_scratchpad_<pass>.md`. No
+actor edits another's file. Capture if it would change a decision or be lost
+otherwise. Full process: `docs/SOP.md` sections 3 and 4.
+
+## Naming and wording
+
+- A name says what the thing is and what it does: files, folders and actors alike.
+- Field, column and data-file names are snake_case (`drew_on`, never `drewOn` or
+  `Drew on`). Index headers in a register stay Title Case as display labels.
+- Refer to a file by its name, never as "the draft" or "the file".
+- Word a rule for all actors, never for an exact number of them; another actor may
+  be added.
 
 ## Tools on Art's machine (the designer)
 

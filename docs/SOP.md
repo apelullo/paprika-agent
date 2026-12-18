@@ -1,15 +1,18 @@
-# SOP - Standard Operating Procedures (doc process v4)
+# SOP - Standard Operating Procedures (doc process v4.1)
 
 > Procedures executed at a moment. Roles and rules live in `CLAUDE.md` (ownership
 > matrix, file-class table); this file defines the how and the order. Any other
 > location that restates a procedure will drift; those hold pointers only.
 > Supersedes DOC_PROCESS.md v3 (2026-09-22, pass 20260922; v3 is in git history).
+> v4.1 (pass 20261006): the `EVIDENCE:` type, section 8, and the names "the
+> designer" and "session".
 
 ## 1. Pass identity
 
-- A **pass** is one work order: one spec in `docs/spec/`, one piece or one process
-  change. A **session** is one actor's single continuous conversation; a pass has one
-  session per actor.
+- A **pass** is one work order: one spec in `docs/spec/`. There are two types: a
+  development pass (one piece) and a process pass (one process work order; a stage
+  sync and an organization pass are process passes). A **session** is one actor's
+  single continuous conversation; a pass has one session per actor.
 - A pass may span days. Each actor resumes the pass in the **same session** until it
   is closed. A session never spans passes. A new session that finds a pass in flight
   with its own scratchpad already present stops and reports to Art.
@@ -61,6 +64,7 @@ readable by all actors. Format: `- YYYY-MM-DD PREFIX: one line.`
 | `DEFERRED:` | vetted item with a target stage or piece | `docs/registers/deferred.md` |
 | `IDEA:` | unvetted idea or proposal | a new or existing file in `docs/_auxiliary/` |
 | `MEMORY:` | durable cross-project principle or user insight | `~/.claude/memory/*` (Claude Code authors) |
+| `EVIDENCE:` | an instance of Art's judgement: (`hit`, `miss` or `mixed`; discovery) description; domain; pointers; his words, quoted | a candidate at the learning close (section 8); on Art's pick, a new record in `docs/registers/evidence_record.md` (an index row and a `### ER-NNN` section) |
 
 - **Floor:** capture if it would change a decision or be lost otherwise.
 - **Post-reconciliation:** once the designer records its reconciliation timestamp in the
@@ -73,13 +77,16 @@ readable by all actors. Format: `- YYYY-MM-DD PREFIX: one line.`
   it. Every Post-reconciliation entry carries a disposition when moved:
   `(routed CAn)`, `(resolved CAn)`, or `(open: ...)`.
 - **Type discipline:** a new type needs a unique write action, not a unique file.
+- **Evidence:** an `EVIDENCE:` line is a candidate, not a record. The record and its
+  `ER-NNN` are written through the spec after Art's pick.
 - **Transfer check, first two v4 passes:** if a scratchpad is thin while good material
   sits in scrollback, the ritual needs fixing, not the file.
 
 ## 4. Session-close (the batch pass)
 
-Trigger: the work order is done, or Art calls the close. The order is Art's; no step
-runs early, is skipped, or is reordered without his consent given in the session first.
+Trigger: the work order is done and the learning close (section 8) has run, or Art
+calls the close. The order is Art's; no step runs early, is skipped, or is reordered
+without his consent given in the session first.
 
 | # | Actor | Step | Why |
 |---|---|---|---|
@@ -121,8 +128,9 @@ create the file it routes to.
 ## 7. Installation checklist (verify on any process change)
 
 - [ ] CLAUDE.md session-start block present and pointing here
-- [ ] CLAUDE.md ownership matrix rows for `DECISIONS.md`, `docs/registers/*`,
-      `docs/_auxiliary/*`, `docs/_inbox/*`, `docs/_archive/*`, every scratchpad, specs
+- [ ] CLAUDE.md ownership matrix rows for `DECISIONS.md`, `docs/registers/*` (each
+      register by name), `docs/_auxiliary/*`, `docs/_inbox/*`, `docs/_archive/*`,
+      every scratchpad, specs
 - [ ] CLAUDE.md file-class table matches sections 3 to 6
 - [ ] CLAUDE.md Scratchpad protocol present and matching section 3
 - [ ] CLAUDE.md `docs/` carve-out exempts every transient folder (`session`, `spec`, `_inbox`)
@@ -131,7 +139,55 @@ create the file it routes to.
 - [ ] Project instructions (UI, Art applies): session-start pointer to CLAUDE.md
 - [ ] `~/.claude/memory/working_principles.md`: type list and executor rule current
 
-## 8. What this is not
+## 8. Pass cadence and the learning close
+
+The order of a pass. When the order breaks (a step runs early, late or out of turn),
+the designer stops and asks Art what to do next; it does not choose a path.
+
+| # | Who | Step |
+|---|---|---|
+| 1 | Art and the designer | **Design lesson.** Objectives first: what the pass designs and what Art will be able to do with it. Beats are taught as the design is made, with threads drawn across them. The spec's work order is settled here; its routing sections are written at the close (section 4, step 3) |
+| 2 | Art and Claude Code | **Implementation lesson.** The whole spec in one run; Art returns to the designer only when a question comes up |
+| 3 | The designer | **End review.** Everything built, read against the spec |
+| 4 | Art and the designer | **Learning close** (below) |
+| 5 | All actors | **Close procedure** (section 4) |
+
+**The learning close**, in order:
+
+1. **Recap.** Art writes a recap of the piece in his own words. The designer checks it
+   against the shipped files and reports what holds and what does not.
+2. **Candidate scan.** The designer lists, from every scratchpad of the pass: each
+   `EVIDENCE:` entry; each `DECISION:` entry whose reversal turned on Art's judgement,
+   in either direction (he overturned an actor's position, or his own position was
+   overturned); each `MEMORY:` entry that quotes him; and whatever the recap check
+   found. Each is a candidate hit, miss or mixed, with a lean given by the designer.
+3. **Art's pick.** For each candidate the designer gives a lean on whether it enters
+   the record, and proposes `drew_on`, `enables` and `is_new`. Art rules: the candidate
+   becomes an evidence record, is declined, or is deferred to the next learning close
+   (carried as an `EVIDENCE:` line in `docs/_inbox/carryover_<pass>.md`). Declined and
+   deferred candidates are named in one `DECISION:` line; none is dropped silently.
+4. **Assessment.** For each record picked, and for every earlier record whose
+   `Assessed` cell is blank, the designer drafts the `star` and proposes any field
+   required at `Assessed` that is still missing; Art approves, and `Assessed` takes
+   the date.
+
+Every lean in the learning close states its evidence, marks that evidence as stated in
+a record or inferred by the designer, and gives a confidence. The evidence sets the
+lean, for a miss as for a hit. Art rules on every one.
+
+A process pass has no implementation lesson and no recap; its learning close is steps
+2 to 4.
+
+**The stage sync** is the pass that closes a stage, after the stage's last piece and
+before its release. Its work order includes **the evidence review**: Art and the
+designer read `docs/registers/evidence_record.md` across records for patterns within
+and across pieces, stages and domains; for strengths, learning opportunities and gaps
+in the record; for records whose reading has changed, which gain a `review` or
+`retrospective` value; and for records ready for promotion to
+`docs/registers/capabilities.md`. The stage sync also compares the designer's loaded
+instructions with `DESIGNER_PROJECT_INSTRUCTIONS.md`.
+
+## 9. What this is not
 
 Not a replacement for the scratchpads (Tier 1 captures; Tier 2 routes). Not needed
 for trivial changes. Not a rule book: rules and roles live in CLAUDE.md.
