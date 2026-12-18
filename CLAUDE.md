@@ -124,7 +124,7 @@ memory. Update it when:
 - `docs/SUMMARY.md`: chronological learning and development log
 - `docs/LEARNING_PLAN.md`: sequenced learning goals by stage
 - `docs/DEV_PLAN.md`: sequenced feature roadmap by stage
-- `docs/SOP.md`: procedures (pass identity, session start, capture, close, archive)
+- `docs/SOP.md`: procedures (pass identity, session start, capture, close, archive, pass cadence and the learning close)
 - `docs/stages/STAGE_0N.md`: living per-stage implementation plans
 - `docs/registers/`: `deferred.md`, `open_questions.md`, `evidence_record.md`, `capabilities.md` (living lists; rows close)
 - `docs/_auxiliary/`: status-tagged temporary proposals (committed; files close)
@@ -206,7 +206,7 @@ this file; keep trans-project principles in memory.
 |---|---|---|
 | Authored | `CLAUDE.md`, `README.md`, `DESIGNER_PROJECT_INSTRUCTIONS.md`, `project_development_plan.md`, `docs/SOP.md`, `docs/DEV_PLAN.md`, `docs/LEARNING_PLAN.md`, `docs/stages/*`, `.env.example`, `.gitignore`, `cliff.toml`, workflows, memory files | Replace in place; a changed decision gets a `DECISIONS.md` line |
 | Ledger | `DECISIONS.md`, `CHANGELOG.md`, `docs/SUMMARY.md` | Append-only within its structure; never reflow or rewrite; correct by appending a dated line |
-| Register | `docs/registers/*.md` | Rows have a lifecycle; correct in place with a date; numbers are never reused; the file never closes. Table-only shape: a closed row moves to the file's Closed section. Indexed two-part shape: a closed row and its section stay, and the `Archive` cell points to what consumed it |
+| Register | `docs/registers/*.md` (not its README) | Rows have a lifecycle; correct in place with a date; numbers are never reused; the file never closes. Table-only shape: a closed row moves to the file's Closed section. Indexed two-part shape: a closed row and its section stay, and the `Archive` cell points to what consumed it |
 | Temporary | `docs/_auxiliary/*.md` (not its README) | Status-tagged; replace in place while `in-progress`; frozen and archived once `closed` |
 | Transient | `docs/session/*`, `docs/spec/*`, `docs/_inbox/*` (not READMEs) | Pass-scoped; gitignored; archived at close |
 | Archive | `docs/_archive/**` (not its README) | Frozen once written; gitignored |

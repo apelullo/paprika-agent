@@ -61,7 +61,7 @@ readable by all actors. Format: `- YYYY-MM-DD PREFIX: one line.`
 | `LEARNED:` | concept learned in dialogue | SUMMARY "Concepts learned" + LEARNING_PLAN |
 | `EXTERNAL:` | outside fact changed | CLAUDE.md / DEV_PLAN / SUMMARY as relevant |
 | `FLAG:` | needs another actor's call | resolved in-pass: a DECISION; unresolved at close: `docs/registers/open_questions.md` |
-| `DEFERRED:` | vetted item with a target stage or piece | `docs/registers/deferred.md` |
+| `DEFERRED:` | vetted item with a target: a planned pass or a stage | `docs/registers/deferred.md` |
 | `IDEA:` | unvetted idea or proposal | a new or existing file in `docs/_auxiliary/` |
 | `MEMORY:` | durable cross-project principle or user insight | `~/.claude/memory/*` (Claude Code authors) |
 | `EVIDENCE:` | an instance of Art's judgement: (`hit`, `miss` or `mixed`; discovery) description; domain; pointers; his words, quoted | a candidate at the learning close (section 8); on Art's pick, a new record in `docs/registers/evidence_record.md` (an index row and a `### ER-NNN` section) |

@@ -1,9 +1,9 @@
 # Teaching method (proposal)
 
 **Status:** in-progress
-**Closes when:** the process pass writes the SOP cadence section and the teaching-method
-skill v1
-**Last updated:** 2026-12-17
+**Closes when:** the Process pass after Piece 6 writes the teaching-method skill v1
+(deferred row 37); the cadence landed in pass 20261006 as `docs/SOP.md` section 8
+**Last updated:** 2026-12-18
 
 Art's teaching framework and its calibration, captured during pass 20260924 (chat
 scratchpad, MEMORY entries of 2026-09-27 and 2026-09-28), routed here at the pass
@@ -83,3 +83,20 @@ between the two.
 | H | Own it or pin it | Behaviour we rely on but do not own gets a guard test (the `/health` bypass). |
 | I | Lock, decide, change | Characterize current behaviour, decide, then change the behaviour and its lock together (`get_token`). |
 | J | Bind each surface to its trigger | Each documentation surface updates on its own trigger: commit, close, or stage sweep. |
+
+## 7. Rulings load and learning design (Art, 2026-12-17, verbatim)
+
+"I don't want to overload this project with too many rulings - that style is more
+likely to obstruct my learning process than it is to help. Overly rigid/structured
+learning design is less preferable to free-flowing learning design and tends to limit
+opportunities to ask questions and explore the content organically."
+
+"I liked this project because it focused on organic learning and process development
+over time, not having me sit here for hours making procedural decisions all at once."
+
+On assessing his own work at the end of a session: it "still has value but could also
+be challenging/risky given sustained cognitive load and potential mental fatigue".
+
+Input for the skill and for the first run of `docs/SOP.md` section 8 at Stage 2 Piece
+6 (the designer): the learning close has Art rule on every candidate and every lean,
+so Piece 6 is the test of whether that load is right.
