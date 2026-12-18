@@ -134,6 +134,10 @@ memory. Update it when:
 - `docs/_archive/`: closed passes (gitignored; frozen)
 
 `DECISIONS.md` at the repo root is the append-only decision ledger.
+`DESIGNER_PROJECT_INSTRUCTIONS.md` at the repo root is the tracked copy of the
+designer's project instructions; its body is exactly the text installed in the
+Claude project, and Art installs each new version in the app. Art's account-level
+preferences are not kept in this repository.
 
 Do not modify files in `docs/` unless explicitly asked — this protects designer-authored
 documents. The transient folders `docs/session/`, `docs/spec/`, and `docs/_inbox/` are
@@ -152,6 +156,7 @@ modification is their purpose.
 | `CHANGELOG.md` | Ledger | Claude Code (git-cliff) | Claude Code | stage release |
 | `DECISIONS.md` | Ledger | all actors propose via `DECISION:` entries; the spec names what is written | Claude Code | batch pass |
 | `CLAUDE.md` | Authored | Claude Code (session-start, ownership, file-class, scratchpad, naming, and tools sections: the designer) | Claude Code | arch/workflow change |
+| `DESIGNER_PROJECT_INSTRUCTIONS.md` | Authored | the designer; the body is exactly the text installed in the app | Claude Code commits; Art installs in the app | instructions change |
 | `project_development_plan.md` | Authored | Claude Code | Claude Code | milestone / tool / arch / close |
 | `cliff.toml`, `.github/workflows/*`, `.claude/settings.json` | Authored | Claude Code | Claude Code | tooling change |
 | `docs/SUMMARY.md` | Ledger | the designer | Claude Code | batch pass |
@@ -199,7 +204,7 @@ this file; keep trans-project principles in memory.
 
 | Class | Files | Lifecycle and edit rule |
 |---|---|---|
-| Authored | `CLAUDE.md`, `README.md`, `project_development_plan.md`, `docs/SOP.md`, `docs/DEV_PLAN.md`, `docs/LEARNING_PLAN.md`, `docs/stages/*`, `.env.example`, `.gitignore`, `cliff.toml`, workflows, memory files | Replace in place; a changed decision gets a `DECISIONS.md` line |
+| Authored | `CLAUDE.md`, `README.md`, `DESIGNER_PROJECT_INSTRUCTIONS.md`, `project_development_plan.md`, `docs/SOP.md`, `docs/DEV_PLAN.md`, `docs/LEARNING_PLAN.md`, `docs/stages/*`, `.env.example`, `.gitignore`, `cliff.toml`, workflows, memory files | Replace in place; a changed decision gets a `DECISIONS.md` line |
 | Ledger | `DECISIONS.md`, `CHANGELOG.md`, `docs/SUMMARY.md` | Append-only within its structure; never reflow or rewrite; correct by appending a dated line |
 | Register | `docs/registers/*.md` | Rows have a lifecycle; correct in place with a date; numbers are never reused; the file never closes. Table-only shape: a closed row moves to the file's Closed section. Indexed two-part shape: a closed row and its section stay, and the `Archive` cell points to what consumed it |
 | Temporary | `docs/_auxiliary/*.md` (not its README) | Status-tagged; replace in place while `in-progress`; frozen and archived once `closed` |
@@ -227,15 +232,17 @@ otherwise. Full process: `docs/SOP.md` sections 3 and 4.
 
 ## Tools on Art's machine (the designer)
 
-The designer reads and writes Art's machine through the `Filesystem` connector
-(`Filesystem:*` tools; never the container's `create_file`/`bash`, which succeed on the
-wrong machine). The read-only fallback is `secure-shell` with this set only: `date ls
-cat head tail grep wc stat diff cmp realpath basename dirname which du shasum md5sum
-cut tr safe-find`. The designer never runs `safe-git` or any `safe-*` writer; Claude Code
-owns git. Verify a write with a follow-up listing rather than the tool's return value.
-`Filesystem:edit_file` can silently curl straight apostrophes; prefer Claude Code's
-`str_replace` plus the apostrophe grep for any file that will be committed. Ask before
-the first read or write in a directory this project has not visited.
+The designer reads Art's machine through the `Filesystem` connector or the
+`secure-shell` read-only set: `date ls cat head tail grep wc stat diff cmp realpath
+basename dirname which du shasum md5sum cut tr safe-find`. It runs nothing else the
+shell allows: no git, no `safe-*` writer, no `rmdir`; Claude Code owns git. It writes
+through the `Filesystem` connector (never the container's own file or shell tools,
+which succeed on the wrong machine), and only its own scratchpad, its files in
+`docs/spec/`, and post-close carryover lines. Verify a write with a follow-up listing
+rather than the tool's return value. The connector's `edit_file` can silently curl
+straight apostrophes, so any file that will be committed goes through Claude Code's
+`str_replace` plus the apostrophe grep. Ask before the first read or write in a
+directory this project has not visited.
 
 ## Commit workflow
 

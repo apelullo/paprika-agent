@@ -136,7 +136,10 @@ create the file it routes to.
 - [ ] CLAUDE.md `docs/` carve-out exempts every transient folder (`session`, `spec`, `_inbox`)
 - [ ] `.gitignore`: `docs/session/*`, `docs/spec/*`, `docs/_inbox/*`, `docs/_archive/*`,
       each with its README exception
-- [ ] Project instructions (UI, Art applies): session-start pointer to CLAUDE.md
+- [ ] Project instructions (UI, Art applies): match
+      `DESIGNER_PROJECT_INSTRUCTIONS.md`. A pass that changes that file writes one
+      carryover line, so the next session start compares the loaded instructions with
+      it; the stage sync compares them again (section 8)
 - [ ] `~/.claude/memory/working_principles.md`: type list and executor rule current
 
 ## 8. Pass cadence and the learning close
