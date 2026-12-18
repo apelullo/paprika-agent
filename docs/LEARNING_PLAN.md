@@ -81,7 +81,7 @@ lifecycle before adding network complexity.
       decisions made
 - [x] README design — Quick Start, Architecture, staleness discipline
 - [x] MIT license — open source norms; public repo requirements
-- [x] AI tool division of labor — project chat vs. Claude Code; when to
+- [x] AI tool division of labor — the designer vs. Claude Code; when to
       use `/context` vs. `/clear`; context bloat diagnosis
 
 ### Remaining (before Stage 2)

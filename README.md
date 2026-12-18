@@ -171,5 +171,5 @@ This project is built in the open, and its process is part of the portfolio.
 `docs/SUMMARY.md` is the narrative history; `docs/DEV_PLAN.md` and
 `docs/stages/` hold the plan and its rationale; `docs/registers/` holds
 deferred items and open questions; `docs/SOP.md` and `CLAUDE.md` describe how
-the two-actor development process (project chat for design, Claude Code for
-implementation) runs.
+the multi-actor development process (the designer, Claude in a Claude project,
+for design; Claude Code for implementation) runs.

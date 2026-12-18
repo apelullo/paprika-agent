@@ -3,7 +3,7 @@
 **Status:** in-progress
 **Closes when:** the process pass writes the SOP cadence section and the teaching-method
 skill v1
-**Last updated:** 2026-10-05
+**Last updated:** 2026-12-17
 
 Art's teaching framework and its calibration, captured during pass 20260924 (chat
 scratchpad, MEMORY entries of 2026-09-27 and 2026-09-28), routed here at the pass
@@ -44,23 +44,23 @@ between the two.
 ## 3. Anomalies and the pared-down sequence (Art, 2026-09-28)
 
 - "in anomalous situations like that I prefer to be asked what I would like to do
-  next." (Context: Claude Code ran commits 3 to 7 before their beats; the chat chose a
+  next." (Context: Claude Code ran commits 3 to 7 before their beats; the designer chose a
   path instead of asking.)
 - His choice for the beats that followed: (1) a pared-down but structurally identical
   beat per design step; (2) the cross-beat threads review at the end of each beat;
   (3) then the learning analogue of close and sync, a concise but comprehensive piece
   review and cross-scale review.
 
-## 4. Skill vs SOP (chat, 2026-09-27; Art asked whether it should be a skill)
+## 4. Skill vs SOP (the designer, 2026-09-27; Art asked whether it should be a skill)
 
 - The skill holds the method: objectives and SWBAT, the hierarchy,
   theory/application/practice, running threads, synthesis.
-- The SOP (or CLAUDE.md) holds the when and who: the design lesson in the chat, the
+- The SOP (or CLAUDE.md) holds the when and who: the design lesson with the designer, the
   implementation lesson in Claude Code, synthesis at the close and the sync.
 - Codify after evidence: run it through the rest of Pass B and the next design
   session, then write it in the process pass.
 
-## 5. Observations from pass 20260924 (chat)
+## 5. Observations from pass 20260924 (the designer)
 
 - **The theory/practice boundary runs both ways.** Starlette's latin-1 header decoding
   and pytest 9's `strict_markers` were practice findings in Claude Code that changed
@@ -69,7 +69,7 @@ between the two.
   (1, 2) produced detailed recall in Art's recap; pared-down beats (3 to 6) produced
   titles only. Input for the skill, not yet a rule.
 
-## 6. Running threads A to J (chat, pass 20260924)
+## 6. Running threads A to J (the designer, pass 20260924)
 
 | Thread | Name | One line |
 |---|---|---|

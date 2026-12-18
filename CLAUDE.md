@@ -1,19 +1,21 @@
 # CLAUDE.md
 
-This file is the shared conventions reference for both actors working on this
-repository, Claude Code (claude.ai/code) and the project chat. It opens with the
-session-start block, then carries the ownership matrix, the file-class table, the
-scratchpad protocol, and the pointer to the procedures (`docs/SOP.md`). Read it at
-session start.
+This file is the shared conventions reference for all actors working on this
+repository: Claude Code (claude.ai/code) and **the designer** (Claude in the
+paprika-agent Claude project: design, teaching and documentation). Records from pass
+20261006 and earlier call the designer "the chat" or "the project chat", and call a
+session "a chat". It opens with the session-start block, then carries the ownership
+matrix, the file-class table, the scratchpad protocol, and the pointer to the
+procedures (`docs/SOP.md`). Read it at session start.
 
 ## Session start (both actors)
 
-The seed prompt for a new project chat is one line: *"Read CLAUDE.md in
+The seed prompt for a new designer session is one line: *"Read CLAUDE.md in
 ~/dev/paprika-agent and execute its session-start actions."* Claude Code reads this
 file automatically. The actions are `docs/SOP.md` section 2, in order: read the date
 from the machine; determine the pass identifier; sweep `docs/_inbox/`; create your
-scratchpad; read the sources. A pass resumes in the same chat and the same Claude
-Code session until it is closed (SOP section 1).
+scratchpad; read the sources. Each actor resumes a pass in the same session until it
+is closed (SOP section 1).
 
 ## Running the server
 
@@ -133,38 +135,38 @@ memory. Update it when:
 
 `DECISIONS.md` at the repo root is the append-only decision ledger.
 
-Do not modify files in `docs/` unless explicitly asked — this protects chat-authored
+Do not modify files in `docs/` unless explicitly asked — this protects designer-authored
 documents. The transient folders `docs/session/`, `docs/spec/`, and `docs/_inbox/` are
 exempt: they are gitignored, their writers are named by the matrix, and continuous
 modification is their purpose.
 
 ## Document ownership
 
-> Authored/ratified by the project chat (the orchestrator); Claude Code applies
+> Authored/ratified by the designer; Claude Code applies
 > edits to this section but does not originate them. Canonical location — other
 > docs reference this table, never duplicate it.
 
 | Artifact | Class | Author (content authority) | Executor (applies + commits) | Trigger |
 |---|---|---|---|---|
-| `README.md` | Authored | narrative: project chat; technical accuracy: Claude Code | Claude Code | staleness hook; stage ships |
+| `README.md` | Authored | narrative: the designer; technical accuracy: Claude Code | Claude Code | staleness hook; stage ships |
 | `CHANGELOG.md` | Ledger | Claude Code (git-cliff) | Claude Code | stage release |
 | `DECISIONS.md` | Ledger | both propose via `DECISION:` entries; the spec names what is written | Claude Code | batch pass |
-| `CLAUDE.md` | Authored | Claude Code (session-start, ownership, file-class, scratchpad, and tools sections: project chat) | Claude Code | arch/workflow change |
+| `CLAUDE.md` | Authored | Claude Code (session-start, ownership, file-class, scratchpad, and tools sections: the designer) | Claude Code | arch/workflow change |
 | `project_development_plan.md` | Authored | Claude Code | Claude Code | milestone / tool / arch / close |
 | `cliff.toml`, `.github/workflows/*`, `.claude/settings.json` | Authored | Claude Code | Claude Code | tooling change |
-| `docs/SUMMARY.md` | Ledger | project chat | Claude Code | batch pass |
-| `docs/LEARNING_PLAN.md`, `docs/DEV_PLAN.md` | Authored | project chat | Claude Code | batch pass |
-| `docs/SOP.md` | Authored | project chat | Claude Code | process change |
-| `docs/stages/STAGE_0N.md` | Authored | project chat | Claude Code | stage start; piece boundary |
-| `docs/registers/*.md` | Register | project chat (destinations named in the spec) | Claude Code | batch pass |
-| `docs/_auxiliary/*.md` | Temporary | project chat drafts; Art decides status flips | Claude Code (via the spec); Art directly for his own files | continuous; swept at close |
-| `docs/_inbox/carryover_<pass>.md` | Transient | Art (between sessions), the project chat (post-close thoughts), or Claude Code (post-reconciliation moves); every entry carries author and date | writer creates; Claude Code archives | between sessions; close |
+| `docs/SUMMARY.md` | Ledger | the designer | Claude Code | batch pass |
+| `docs/LEARNING_PLAN.md`, `docs/DEV_PLAN.md` | Authored | the designer | Claude Code | batch pass |
+| `docs/SOP.md` | Authored | the designer | Claude Code | process change |
+| `docs/stages/STAGE_0N.md` | Authored | the designer | Claude Code | stage start; piece boundary |
+| `docs/registers/*.md` | Register | the designer (destinations named in the spec) | Claude Code | batch pass |
+| `docs/_auxiliary/*.md` | Temporary | the designer drafts; Art decides status flips | Claude Code (via the spec); Art directly for his own files | continuous; swept at close |
+| `docs/_inbox/carryover_<pass>.md` | Transient | Art (between sessions), the designer (post-close thoughts), or Claude Code (post-reconciliation moves); every entry carries author and date | writer creates; Claude Code archives | between sessions; close |
 | `docs/_archive/**` | Archive | Claude Code (moves at close) | Claude Code | close |
 | `docs/session/code_scratchpad_<pass>.md` | Transient | Claude Code (sole) | Claude Code | continuous |
-| `docs/session/code_report_<pass>.md` | Transient | Claude Code (sole) | Claude Code writes at close; the chat audits before archive | close |
-| `docs/session/chat_scratchpad_<pass>.md` | Transient | project chat (sole) | chat writes; Claude Code archives at close | continuous |
-| `docs/spec/*` | Transient | project chat (sole) | Claude Code consumes + archives | close |
-| every folder `README.md` | Readme | project chat | Claude Code | folder convention change |
+| `docs/session/code_report_<pass>.md` | Transient | Claude Code (sole) | Claude Code writes at close; the designer audits before archive | close |
+| `docs/session/designer_scratchpad_<pass>.md` | Transient | the designer (sole) | the designer writes; Claude Code archives at close | continuous |
+| `docs/spec/*` | Transient | the designer (sole) | Claude Code consumes + archives | close |
+| every folder `README.md` | Readme | the designer | Claude Code | folder convention change |
 | `~/.claude/memory/{user_background,feedback_recaps,working_principles}.md` | Authored | **Claude Code (sole)**; both actors propose via `MEMORY:` entries | Claude Code | batch pass |
 | `~/.claude/memory/MEMORY.md`, `projects/<p>/memory/*` | Authored | Claude Code (auto) | memory system (not hand-edited) | automatic |
 | `~/.claude/CLAUDE.md` (global) | Authored | Art | Art | as needed |
@@ -210,13 +212,13 @@ happens: `SHIPPED` / `DECISION` / `LEARNED` / `EXTERNAL` / `FLAG` / `DEFERRED` /
 other's file. Capture if it would change a decision or be lost otherwise. Full
 process: `docs/SOP.md` sections 3 and 4.
 
-## Tools on Art's machine (project chat)
+## Tools on Art's machine (the designer)
 
-The chat reads and writes Art's machine through the `Filesystem` connector
+The designer reads and writes Art's machine through the `Filesystem` connector
 (`Filesystem:*` tools; never the container's `create_file`/`bash`, which succeed on the
 wrong machine). The read-only fallback is `secure-shell` with this set only: `date ls
 cat head tail grep wc stat diff cmp realpath basename dirname which du shasum md5sum
-cut tr safe-find`. The chat never runs `safe-git` or any `safe-*` writer; Claude Code
+cut tr safe-find`. The designer never runs `safe-git` or any `safe-*` writer; Claude Code
 owns git. Verify a write with a follow-up listing rather than the tool's return value.
 `Filesystem:edit_file` can silently curl straight apostrophes; prefer Claude Code's
 `str_replace` plus the apostrophe grep for any file that will be committed. Ask before
