@@ -17,3 +17,8 @@ DECISIONS.md line and moves to Closed. `evidence_record.md`: where Art's
 judgement hit and where it missed; the form is in the file's own header.
 `capabilities.md`: what Art can claim, each claim resting on evidence records;
 a provisional stub.
+
+Every open row is scheduled: its `Target` (`deferred.md`) or `Blocks`
+(`open_questions.md`) cell names a planned pass from `project_development_plan.md`
+"Next actions", or a later stage. The planned-pass name is the join key: the item
+lives only here, and the plan lists row numbers, never the item text.

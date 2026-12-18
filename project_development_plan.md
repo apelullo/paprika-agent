@@ -39,8 +39,19 @@
 - Piece 1 — `config.py` + value-authoritative transport auto-detection ✅ done (`35517e5`)
 - Piece 2 — transport wiring ✅ done (`3e21a04` rename + wiring commit)
 - Piece 3 — auth + health + CI gate ✅ done (pass 20260924, Pass B)
-- Next: the process pass (Evidence Record, teaching method, staleness sweep; inputs: section 5.10 of the archived spec, `docs/_archive/retired_20260924/spec_stage2_piece3_20260924.md`)
-- Then: Piece 6 — MacBook Air (static IP, `.env` with per-device keys, `launchd` always-on service, LAN IP bind); Piece 7 — Claude Desktop remote config (`/mcp`, `Authorization: Bearer <device-key>`)
+
+Planned passes, in order. The pass name is the join key: an item lives only in its
+register (`docs/registers/deferred.md` Target, `docs/registers/open_questions.md`
+Blocks) or its `docs/_auxiliary/` file. This table holds the order, one line of
+purpose, and row numbers as pointers; it never restates an item.
+
+| # | Planned pass | Purpose | Rows |
+|---|---|---|---|
+| 1 | Stage 2 Piece 6 | MacBook Air always-on service (static IP, `.env` with per-device keys, `launchd`, LAN IP bind); opens with a refresher of Pieces 0 to 3; first full learning close | none |
+| 2 | Process pass after Piece 6 | the staleness and sweep process, the teaching-method skill v1, and the SOP mechanics | deferred 34, 35, 37; open_questions Q3, Q5; `ideas_20260922.md` rows 8, 9, 10, 11, 13, 15; `register_sweep_axes_20260923.md` |
+| 3 | Stage 2 Piece 7 | Claude Desktop remote config (`/mcp`, `Authorization: Bearer <device-key>`) | deferred 4 |
+| 4 | Stage 2 stage sync | closes Stage 2 before the v0.2.0 release; includes the evidence review | deferred 5, 29, 32, 36 |
+| 5 | Process pass before Stage 3 | project organization to industry practice | deferred 33; open_questions Q2 |
 
 ## Stage roadmap
 1. **MCP Tool Suite** ✅ COMPLETE — v0.1.0

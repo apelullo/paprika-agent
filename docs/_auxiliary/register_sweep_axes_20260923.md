@@ -1,8 +1,8 @@
 # Register sweeps and axis columns (proposal)
 
 **Status:** in-progress
-**Closes when:** consumed by the staleness/sweep process pass after Pass B
-**Last updated:** 2026-09-24
+**Closes when:** consumed by the Process pass after Piece 6 (the staleness and sweep process)
+**Last updated:** 2026-12-17
 
 Art's proposal, captured verbatim in Claude Code's scratchpad on 2026-09-23 (pass
 20260922) and routed here by close amendment CA18f. Unvetted. Related design question:
