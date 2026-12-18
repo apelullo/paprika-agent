@@ -126,7 +126,7 @@ memory. Update it when:
 - `docs/DEV_PLAN.md`: sequenced feature roadmap by stage
 - `docs/SOP.md`: procedures (pass identity, session start, capture, close, archive)
 - `docs/stages/STAGE_0N.md`: living per-stage implementation plans
-- `docs/registers/`: `deferred.md`, `open_questions.md` (living lists; rows close)
+- `docs/registers/`: `deferred.md`, `open_questions.md`, `evidence_record.md`, `capabilities.md` (living lists; rows close)
 - `docs/_auxiliary/`: status-tagged temporary proposals (committed; files close)
 - `docs/session/`: author-scoped scratchpads (transient, gitignored)
 - `docs/spec/`: transient pass specs (gitignored)
@@ -158,7 +158,9 @@ modification is their purpose.
 | `docs/LEARNING_PLAN.md`, `docs/DEV_PLAN.md` | Authored | the designer | Claude Code | batch pass |
 | `docs/SOP.md` | Authored | the designer | Claude Code | process change |
 | `docs/stages/STAGE_0N.md` | Authored | the designer | Claude Code | stage start; piece boundary |
-| `docs/registers/*.md` | Register | the designer (destinations named in the spec) | Claude Code | batch pass |
+| `docs/registers/deferred.md`, `docs/registers/open_questions.md` | Register | the designer (destinations named in the spec) | Claude Code | batch pass |
+| `docs/registers/evidence_record.md` | Register | every actor proposes via `EVIDENCE:` entries; the designer drafts each record and gives a lean; Art rules on what enters and on every field required at `Assessed` | Claude Code | learning close; stage sync |
+| `docs/registers/capabilities.md` | Register | Art promotes evidence into a capability; the designer drafts | Claude Code | stage sync |
 | `docs/_auxiliary/*.md` | Temporary | the designer drafts; Art decides status flips | Claude Code (via the spec); Art directly for his own files | continuous; swept at close |
 | `docs/_inbox/carryover_<pass>.md` | Transient | Art (between sessions), the designer (post-close thoughts), or Claude Code (post-reconciliation moves); every entry carries author and date | writer creates; Claude Code archives | between sessions; close |
 | `docs/_archive/**` | Archive | Claude Code (moves at close) | Claude Code | close |
@@ -191,13 +193,15 @@ this file; keep trans-project principles in memory.
 ## File classes
 
 > Class is a file's maintenance behaviour; ownership is who authors it. A file has
-> exactly one class. Procedures that act on a class: `docs/SOP.md`.
+> exactly one class. Shape is how a file stores its records; class sets the edit rule
+> and shape sets the storage form, and one does not decide the other. Procedures that
+> act on a class: `docs/SOP.md`.
 
 | Class | Files | Lifecycle and edit rule |
 |---|---|---|
 | Authored | `CLAUDE.md`, `README.md`, `project_development_plan.md`, `docs/SOP.md`, `docs/DEV_PLAN.md`, `docs/LEARNING_PLAN.md`, `docs/stages/*`, `.env.example`, `.gitignore`, `cliff.toml`, workflows, memory files | Replace in place; a changed decision gets a `DECISIONS.md` line |
 | Ledger | `DECISIONS.md`, `CHANGELOG.md`, `docs/SUMMARY.md` | Append-only within its structure; never reflow or rewrite; correct by appending a dated line |
-| Register | `docs/registers/*.md` | Rows have a lifecycle; correct in place with a date; closed rows move to the file's Closed section; numbers are never reused; the file never closes |
+| Register | `docs/registers/*.md` | Rows have a lifecycle; correct in place with a date; numbers are never reused; the file never closes. Table-only shape: a closed row moves to the file's Closed section. Indexed two-part shape: a closed row and its section stay, and the `Archive` cell points to what consumed it |
 | Temporary | `docs/_auxiliary/*.md` (not its README) | Status-tagged; replace in place while `in-progress`; frozen and archived once `closed` |
 | Transient | `docs/session/*`, `docs/spec/*`, `docs/_inbox/*` (not READMEs) | Pass-scoped; gitignored; archived at close |
 | Archive | `docs/_archive/**` (not its README) | Frozen once written; gitignored |

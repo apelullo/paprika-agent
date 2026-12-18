@@ -170,6 +170,6 @@ This project is built in the open, and its process is part of the portfolio.
 `DECISIONS.md` is the decision ledger (choice, what it reversed, reason).
 `docs/SUMMARY.md` is the narrative history; `docs/DEV_PLAN.md` and
 `docs/stages/` hold the plan and its rationale; `docs/registers/` holds
-deferred items and open questions; `docs/SOP.md` and `CLAUDE.md` describe how
-the multi-actor development process (the designer, Claude in a Claude project,
-for design; Claude Code for implementation) runs.
+deferred items, open questions and the evidence record; `docs/SOP.md` and
+`CLAUDE.md` describe how the multi-actor development process (the designer,
+Claude in a Claude project, for design; Claude Code for implementation) runs.
