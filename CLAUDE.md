@@ -8,7 +8,7 @@ session "a chat". It opens with the session-start block, then carries the owners
 matrix, the file-class table, the scratchpad protocol, and the pointer to the
 procedures (`docs/SOP.md`). Read it at session start.
 
-## Session start (both actors)
+## Session start (all actors)
 
 The seed prompt for a new designer session is one line: *"Read CLAUDE.md in
 ~/dev/paprika-agent and execute its session-start actions."* Claude Code reads this
@@ -150,7 +150,7 @@ modification is their purpose.
 |---|---|---|---|---|
 | `README.md` | Authored | narrative: the designer; technical accuracy: Claude Code | Claude Code | staleness hook; stage ships |
 | `CHANGELOG.md` | Ledger | Claude Code (git-cliff) | Claude Code | stage release |
-| `DECISIONS.md` | Ledger | both propose via `DECISION:` entries; the spec names what is written | Claude Code | batch pass |
+| `DECISIONS.md` | Ledger | all actors propose via `DECISION:` entries; the spec names what is written | Claude Code | batch pass |
 | `CLAUDE.md` | Authored | Claude Code (session-start, ownership, file-class, scratchpad, and tools sections: the designer) | Claude Code | arch/workflow change |
 | `project_development_plan.md` | Authored | Claude Code | Claude Code | milestone / tool / arch / close |
 | `cliff.toml`, `.github/workflows/*`, `.claude/settings.json` | Authored | Claude Code | Claude Code | tooling change |
@@ -167,7 +167,7 @@ modification is their purpose.
 | `docs/session/designer_scratchpad_<pass>.md` | Transient | the designer (sole) | the designer writes; Claude Code archives at close | continuous |
 | `docs/spec/*` | Transient | the designer (sole) | Claude Code consumes + archives | close |
 | every folder `README.md` | Readme | the designer | Claude Code | folder convention change |
-| `~/.claude/memory/{user_background,feedback_recaps,working_principles}.md` | Authored | **Claude Code (sole)**; both actors propose via `MEMORY:` entries | Claude Code | batch pass |
+| `~/.claude/memory/{user_background,feedback_recaps,working_principles}.md` | Authored | **Claude Code (sole)**; all actors propose via `MEMORY:` entries | Claude Code | batch pass |
 | `~/.claude/memory/MEMORY.md`, `projects/<p>/memory/*` | Authored | Claude Code (auto) | memory system (not hand-edited) | automatic |
 | `~/.claude/CLAUDE.md` (global) | Authored | Art | Art | as needed |
 
@@ -177,10 +177,10 @@ modification is their purpose.
 > + commits, keeping apply/verify/commit atomic where git lives. Where there is no
 > commit (out-of-repo memory; gitignored transients in `docs/session/`, `docs/spec/`,
 > `docs/_inbox/`, `docs/_archive/`), the proxy does not bind and the author is named
-> explicitly — memory files are Claude Code's, with both actors proposing via their
+> explicitly — memory files are Claude Code's, with all actors proposing via their
 > own scratchpads. Auto-memory remains the memory system's.
-> **Two-way visibility, one-way write:** each actor reads the other's scratchpad;
-> neither writes to it. The Executor column must obey this rule — that's the audit.
+> **Read all, write one:** each actor reads every scratchpad and writes only its own.
+> The Executor column must obey this rule; that is the audit.
 
 Principle: settled *project* conventions live in-repo where every actor and Art can
 see them; memory holds *cross-project* principles (settled but repo-agnostic — a
@@ -206,10 +206,10 @@ this file; keep trans-project principles in memory.
 
 ## Scratchpad protocol
 
-Both actors append dated typed bullets to their own file in `docs/session/` as work
+Each actor appends dated typed bullets to its own file in `docs/session/` as work
 happens: `SHIPPED` / `DECISION` / `LEARNED` / `EXTERNAL` / `FLAG` / `DEFERRED` /
-`IDEA` / `MEMORY`. Files are named `<actor>_scratchpad_<pass>.md`. Neither edits the
-other's file. Capture if it would change a decision or be lost otherwise. Full
+`IDEA` / `MEMORY`. Files are named `<actor>_scratchpad_<pass>.md`. No actor edits
+another's file. Capture if it would change a decision or be lost otherwise. Full
 process: `docs/SOP.md` sections 3 and 4.
 
 ## Tools on Art's machine (the designer)

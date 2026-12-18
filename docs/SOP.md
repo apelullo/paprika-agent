@@ -48,8 +48,8 @@ scratchpad.
 ## 3. Continuous capture
 
 Each actor appends dated typed bullets to its own file in `docs/session/` as work
-happens, never reconstructed at session end. One writer per file; both readable by
-both. Format: `- YYYY-MM-DD PREFIX: one line.`
+happens, never reconstructed at session end. One writer per file; every file is
+readable by all actors. Format: `- YYYY-MM-DD PREFIX: one line.`
 
 | Prefix | Captures | Routes to (at close) |
 |---|---|---|
@@ -57,7 +57,7 @@ both. Format: `- YYYY-MM-DD PREFIX: one line.`
 | `DECISION:` | choice · reversed-from · reason | `DECISIONS.md` (one line) + SUMMARY "Design decisions" |
 | `LEARNED:` | concept learned in dialogue | SUMMARY "Concepts learned" + LEARNING_PLAN |
 | `EXTERNAL:` | outside fact changed | CLAUDE.md / DEV_PLAN / SUMMARY as relevant |
-| `FLAG:` | needs the other actor's call | resolved in-pass: a DECISION; unresolved at close: `docs/registers/open_questions.md` |
+| `FLAG:` | needs another actor's call | resolved in-pass: a DECISION; unresolved at close: `docs/registers/open_questions.md` |
 | `DEFERRED:` | vetted item with a target stage or piece | `docs/registers/deferred.md` |
 | `IDEA:` | unvetted idea or proposal | a new or existing file in `docs/_auxiliary/` |
 | `MEMORY:` | durable cross-project principle or user insight | `~/.claude/memory/*` (Claude Code authors) |
@@ -83,20 +83,20 @@ runs early, is skipped, or is reordered without his consent given in the session
 
 | # | Actor | Step | Why |
 |---|---|---|---|
-| 0 | Both | Re-read this section before starting the close | the close runs from the file, not from recall |
+| 0 | All | Re-read this section before starting the close | the close runs from the file, not from recall |
 | 1 | Designer | Reconcile its own scratchpad against Code's (delete redundant, add for gaps, annotate overlaps); write the reconciliation timestamp into the spec header | a stale reconciliation silently drops entries |
 | 2 | Designer | Review `docs/registers/deferred.md` and in-progress `docs/_auxiliary/` files for items due at the next piece; pull them into the spec or name them as the next pass's input | deferred items were forgotten when only a view listed them |
 | 3 | Designer | Author `docs/spec/spec_<subject>_<pass>.md`: numbered concrete items, a commit plan, and a destination for every scratchpad entry | prose instructions get dropped; spec items must be spec items |
-| 4 | Code | Read the spec and both scratchpads; cross-reference the spec against the sources; discrepancies go in the commit message body | the loop must close through a durable sink |
+| 4 | Code | Read the spec and every scratchpad; cross-reference the spec against the sources; discrepancies go in the commit message body | the loop must close through a durable sink |
 | 5 | Code | Apply and commit per the commit plan; apostrophe-grep before each commit | the grep is the commit gate |
 | 6 | Code | Route every typed entry to its destination per section 3; verify by type count: every type present in a scratchpad has been routed | a zero count is a claim, not a pass |
 | 7 | Code | Sweep `docs/_auxiliary/`: every file carries `**Status:**` and `**Closes when:**`; report `closed` candidates; flips are Art's decision; files marked `closed` move to `docs/_archive/auxiliary/closed_<pass>/` | an untagged temporary file has no lifecycle |
 | 8 | Code | Move `## Post-reconciliation` entries to `docs/_inbox/carryover_<pass>.md` | the holding place for material that surfaced mid-apply |
 | 9 | Code | Update `project_development_plan.md` (current state, next actions); commit | the next session's first read must be current |
 | 10 | Code | Write the close report to `docs/session/code_report_<pass>.md`: HEAD, commits, test count, every cross-reference discrepancy, carryover, routing table by type, `_auxiliary` sweep, completion greps; completion greps are path-scoped (`--include='*.md' --exclude-dir=_archive --exclude='SUMMARY.md'` and so on), never a line-content `grep -v` | a report in session scrollback is lost; a file archives with the pass |
-| 11 | Designer | Audit the report against the spec and both scratchpads; approve the close, or append items under `## Close amendments` at the end of the spec; the approval names the next pass's model and effort in one line, which Code records in the report | an executor closing a pass without the author's sign-off is the loop closing through one actor; a defect found after archive can only be fixed in a different pass |
+| 11 | Designer | Audit the report against the spec and every scratchpad; approve the close, or append items under `## Close amendments` at the end of the spec; the approval names the next pass's model and effort in one line, which Code records in the report | an executor closing a pass without the author's sign-off is the loop closing through one actor; a defect found after archive can only be fixed in a different pass |
 | 12 | Code | Apply each amendment round as one commit; update the report; return to step 11 until the designer approves | a finding needs a place to become a commit inside the pass that owns it |
-| 13 | Code | Archive: `docs/_archive/retired_<pass>/` receives both scratchpads, the close report, every consumed spec and carryover; verify both ends (destination holds the file, source is gone) | a move that checks one end can hide a collision |
+| 13 | Code | Archive: `docs/_archive/retired_<pass>/` receives every scratchpad, the close report, every consumed spec and carryover; verify both ends (destination holds the file, source is gone) | a move that checks one end can hide a collision |
 | 14 | Code | Push; CI green; tell the designer the pass is archived | a close that is not pushed is not closed |
 
 `docs/session/` and `docs/spec/` empty beyond their READMEs means closed.
@@ -122,7 +122,7 @@ create the file it routes to.
 
 - [ ] CLAUDE.md session-start block present and pointing here
 - [ ] CLAUDE.md ownership matrix rows for `DECISIONS.md`, `docs/registers/*`,
-      `docs/_auxiliary/*`, `docs/_inbox/*`, `docs/_archive/*`, both scratchpads, specs
+      `docs/_auxiliary/*`, `docs/_inbox/*`, `docs/_archive/*`, every scratchpad, specs
 - [ ] CLAUDE.md file-class table matches sections 3 to 6
 - [ ] CLAUDE.md Scratchpad protocol present and matching section 3
 - [ ] CLAUDE.md `docs/` carve-out exempts every transient folder (`session`, `spec`, `_inbox`)
