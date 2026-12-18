@@ -6,7 +6,7 @@ close for pull-forward (SOP.md section 4, step 2). Consolidated 2026-09-22 (pass
 20260922) from SUMMARY, DEV_PLAN, STAGE_02, project_development_plan, HANDOFF. Stage
 numbers are the 1-7 numbering.
 
-next number: 38
+next number: 39
 
 | # | Item | Target | Origin | Status |
 |---|---|---|---|---|
@@ -41,10 +41,11 @@ next number: 38
 | 31 | Secret-carrying type for tokens (pydantic `SecretStr` with row 23, or a minimal wrapper) plus sink-side redaction (logging filter, error-tracker scrubbing); note: the framework `AccessToken` repr prints the token (`mcp/server/auth/provider.py:37-42`) | Stage 6 or the first log sink, whichever first | Art 2026-09-28 | open |
 | 32 | Backfill `retrospective` evidence records from `DECISIONS.md` history; first targets: principled reversals of locked decisions, and fail-safe defaults reached unprompted | Stage 2 stage sync | Art and designer 2026-11-23 | open |
 | 33 | Rework the project organization to industry practice for coding projects, including where a `data/` folder and its dictionaries live (Art's proposal: `data/dictionaries/`); see open_questions Q2 | Process pass before Stage 3 | Art 2026-11-25 | open |
-| 34 | Revisit the designer's tool rules after the safe-* library revamp: whether the designer writes with `safe-tee` and `safe-patch` (the git half was ruled 2026-12-17: read-only git for the designer; its implementation is routed at the close of pass 20261006) | Process pass after Piece 6 if the revamp has shipped, otherwise the pass after it ships | Art and designer 2026-12-17 | open |
+| 34 | Revisit the designer's tool rules after the safe-* library revamp: whether the designer writes with `safe-tee` and `safe-patch` (the git half was ruled 2026-12-17: read-only git for the designer; its implementation is row 38) | Process pass after Piece 6 if the revamp has shipped, otherwise the pass after it ships | Art and designer 2026-12-17 | open |
 | 35 | Write the compaction procedure into `docs/SOP.md` (when a session may be compacted, the note's file and content, the scratchpad line, printing the note in the session); pass 20261006's compaction is the first evidence | Process pass after Piece 6 | Art and designer 2026-12-17 | open |
 | 36 | Design the `capabilities.md` status axes and section fields at the first promotion, from real records | Stage 2 stage sync | designer 2026-11-23 | open |
 | 37 | Teaching-method skill v1; source: `docs/_auxiliary/teaching_method_20260927.md` | Process pass after Piece 6 | Art 2026-12-17 | open |
+| 38 | Implement the rulings of 2026-12-17: read-only git for the designer (status, log, diff, show; the Tools paragraphs of `DESIGNER_PROJECT_INSTRUCTIONS.md` and `CLAUDE.md`; how the designer reaches git through the secure-shell allowlist), and the default models and effort (the designer on Fable 5.2, High; Claude Code on Opus 5.5, High; the Models paragraph of `DESIGNER_PROJECT_INSTRUCTIONS.md`, which Art then re-installs) | Process pass after Piece 6 | Art 2026-12-17 | open |
 
 ## Closed
 
