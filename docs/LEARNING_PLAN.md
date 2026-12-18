@@ -315,6 +315,14 @@ service configuration before cloud introduces additional abstraction.
   parse with the owning type; prove the test can fail; own it or pin it; lock, decide,
   change; bind each surface to its trigger (`docs/_auxiliary/teaching_method_20260927.md`).
 
+### Process pass (pass 20261006)
+- [x] **Class, layer and shape** — three separate axes of a file: the edit rule, the
+  position in the content flow, and the storage form; paprika now names class and
+  shape.
+- [x] **What a pull-by-pointer aggregator needs** — a stable ID, a per-record updated
+  date, fixed field keys and documented enums.
+- [x] **A capture type is a destination** — a new type must name its own write action.
+
 ---
 
 ## Stage 3: Local Database & Schema (goals authored at stage start; see DEV_PLAN.md Stage 3 and docs/registers/deferred.md rows targeting Stage 3)

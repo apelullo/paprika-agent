@@ -1124,6 +1124,74 @@ runs confirmed `/health` and `/mcp`.
 - **`ubuntu-latest` kept** (2026-09-25) — see DECISIONS.md; the CI hook reports the
   first run after 2026-10-19.
 
+### 2026-10-06 to 2026-12-17 — Pass 20261006: Evidence Record, Pass Cadence and the Designer Rename (doc process v4.1)
+
+**Commits:** spec commits 1-6 and the close commits; the full list is in the archived
+close report (`docs/_archive/retired_20261006/code_report_20261006.md`)
+
+#### What was built
+A process pass in six commits; no code change (suite 89, CI green on every push).
+"The chat" became "the designer" and a chat a session, in every living document
+(`8ebf840`). Rules in `CLAUDE.md`, `docs/SOP.md` and two folder READMEs are worded
+for all actors (`07a4a62`). `docs/registers/evidence_record.md`, with its form in its
+own header and nine seed records, and a provisional `docs/registers/capabilities.md`
+(`7e44d1a`). `docs/SOP.md` v4.1: the `EVIDENCE:` type, two pass types, and section 8,
+the pass cadence and the learning close (`ccda79d`). `DESIGNER_PROJECT_INSTRUCTIONS.md`,
+the tracked copy of the designer's installed instructions (`31414cd`). The planned-pass
+table in `project_development_plan.md`, with every open register row naming its pass
+(`ce1a76e`). Close commits: 31 ledger lines and deferred row 38 (`100cdad`);
+`evidence_record_20260924.md` closed and archived, `teaching_method_20260927.md`
+section 7, ideas rows 16-20 and three wording fixes (`6435c94`); this entry; the plan
+update.
+
+#### Design decisions made
+> One sentence per group of the pass's 31 lines; full lines in [DECISIONS.md](../DECISIONS.md).
+- **The Evidence Record** (lines 1-12) — a Register in the indexed two-part shape whose
+  header carries the form, with Art as its subject, `hit`, `miss` or `mixed` events,
+  two date axes and an `Archive` pointer, no purely optional field, nine seeds and no
+  backfill, cross-project columns left to the aggregator, and `capabilities.md` as a
+  stub (Art).
+- **The rename and wording** (lines 13-18) — "the designer" and "session" for all
+  actors, names that state a role, rules worded for all actors, and the designer's
+  installed instructions tracked at the root and compared after a change (Art).
+- **The cadence** (lines 19-21, 25) — design lesson, implementation lesson, end review,
+  learning close and close, with three capture layers, a defined stage sync, and doc
+  process v4.1 (Art; v4.1 the designer).
+- **Planning** (lines 22-24) — every hanging item is scheduled with the planned-pass
+  name as join key, Piece 6 comes next, and there are two pass types (Art).
+- **Working rules** (lines 26-31) — rulings are asked only where they change direction,
+  read-only git and new default models wait for deferred row 38, a session may be
+  compacted from a note, `ubuntu-latest` stays, and Claude Code's three departures were
+  approved (Art; Claude Code).
+
+#### Concepts learned
+- **Class, layer and shape** — three separate axes of a file: the edit rule, the
+  position in the content flow, and the storage form; paprika now names class and
+  shape.
+- **What a pull-by-pointer aggregator needs** — a stable ID, a per-record updated date,
+  fixed field keys and documented enums.
+- **A capture type is a destination** — a new type must name its own write action.
+
+#### Process / tooling
+- **Dormancy** — the pass ran 72 days with idle gaps of 45 and 22 days; the cost was
+  re-confirmation (Art could not recall whether ER-003's two halves were separate
+  ideas).
+- **Career Refresh is now Career Hub** (2026-11-20).
+- **Ubuntu 26** (2026-12-17) — the first CI run on `ubuntu-26.04` was green (run
+  50209294641); `ubuntu-latest` stays.
+- **Session retention** — Claude Code resumed its session by ID after 72 days because
+  `~/.claude/settings.json` sets `cleanupPeriodDays: 3650` (the default is 30 days).
+- **Compaction** (2026-12-17) — the designer's session was compacted once, from a
+  compaction note; three approved wordings that were never written to disk had to be
+  re-drafted.
+- **Spec gates** — Claude Code found two defects in the spec's commit 2 gate (a `\|`
+  alternation that matches nothing through its grep wrapper; a pattern that matched
+  its own replacement text); the count-word measure of 2026-11-23 (16 lines) was
+  corrected to 18.
+- **Rulings load** — the pass wrote 31 ledger lines against 15 in pass 20260924, from
+  84 DECISION entries against 15; Art flagged the ruling load as too high (DECISIONS.md
+  2026-12-17, the rulings line).
+
 ---
 
 ## Decision Log
@@ -1148,6 +1216,8 @@ Moved to [DECISIONS.md](../DECISIONS.md) on 2026-09-22 (pass 20260922).
 - [x] **Step 2 — docs/ staging-site reorganization**; v3 process, author-scoped scratchpads, in-repo living stage plans, one-author memory model (`b514720`, `f460e3d`, `16f6813`)
 - [x] **Stage 2 Piece 3 — auth, health, CI gate** (Pieces 4 and 5 folded in); suite
   51→89; pass 20260924 (`cbecf02` … `9355efe`)
+- [x] **Process pass 20261006: Evidence Record, pass cadence and the learning close,
+  the designer rename (doc process v4.1)** (`8ebf840` … `ce1a76e`)
 
 ### Stage completion release workflow (manual until Stage 5-6)
 Run this at the end of every stage, before moving to the next:
@@ -1180,6 +1250,6 @@ Deferred items live in [docs/registers/deferred.md](registers/deferred.md) and u
 
 ## Doc Update Process
 
-Process: [docs/SOP.md](SOP.md) (doc process v4, 2026-09-22). Decisions:
-[DECISIONS.md](../DECISIONS.md) at the repo root. Pointer updated 2026-09-24 (close
-amendment, pass 20260922).
+Process: [docs/SOP.md](SOP.md) (doc process v4.1, 2026-12-17). Decisions:
+[DECISIONS.md](../DECISIONS.md) at the repo root. Pointer updated 2026-12-18 (close,
+pass 20261006).
